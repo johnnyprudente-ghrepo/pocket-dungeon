@@ -20,10 +20,10 @@ jobs:
       - name: Compile ROM
         run: |
           mkdir -p build
-          ./gbdk/bin/lcc -Wm-yC -o build/PocketDungeon.gbc src/main.c
+          ./gbdk/bin/lcc -o build/PocketDungeon.gb src/main.c
 
       - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
-          name: PocketDungeon
-          path: build/PocketDungeon.gbc
+          name: PocketDungeon-Diagnostic
+          path: build/PocketDungeon.gb
