@@ -1,0 +1,29 @@
+name: Build Pocket Dungeon
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install GBDK
+        run: |
+          wget https://github.com/gbdk-2020/gbdk-2020/releases/download/4.3.0/gbdk-linux64.tar.gz
+          tar -xzf gbdk-linux64.tar.gz
+
+      - name: Compile ROM
+        run: |
+          mkdir -p build
+          ./gbdk/bin/lcc -Wm-yC -o build/PocketDungeon.gbc src/main.c
+
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketDungeon
+          path: build/PocketDungeon.gbc
